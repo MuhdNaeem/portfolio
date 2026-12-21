@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode via <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Design System Tokens
+   - Restrained editorial palette for an engineering portfolio
+   - Light and dark themes share semantic tokens calibrated for WCAG AA+ contrast
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --bg-elevated: rgba(250, 250, 250, 0.88);
+
+  /* Borders */
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Typography */
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+
+  /* Accent (Architectural Teal — 5.4:1+ contrast on white) */
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-border: rgba(15, 118, 110, 0.24);
+  --accent-foreground: #ffffff;
+
+  /* Focus & Shadows */
+  --focus-ring: #0f766e;
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 16px rgba(9, 9, 11, 0.03);
+  --shadow-card-hover: 0 4px 10px rgba(9, 9, 11, 0.06), 0 14px 28px rgba(9, 9, 11, 0.05);
+  --shadow-header: 0 1px 0 rgba(9, 9, 11, 0.05), 0 6px 20px rgba(9, 9, 11, 0.04);
+
+  /* Layout & Spacing Metrics */
+  --header-height: 4rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0a0c10;
+  --bg-surface: #11151d;
+  --bg-subtle: #171c26;
+  --bg-elevated: rgba(10, 12, 16, 0.86);
+
+  /* Borders */
+  --border-subtle: #222836;
+  --border-strong: #323b4e;
+
+  /* Typography */
+  --text-primary: #f4f4f5;
+  --text-secondary: #c5cbd6;
+  --text-muted: #8b94a7;
+
+  /* Accent (Muted Cyan-Teal — 10.5:1 contrast on dark surface) */
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.11);
+  --accent-border: rgba(45, 212, 191, 0.28);
+  --accent-foreground: #042f2e;
+
+  /* Focus & Shadows */
+  --focus-ring: #2dd4bf;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.4), 0 16px 36px rgba(0, 0, 0, 0.28);
+  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-elevated: var(--bg-elevated);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+}
+
+/* ==========================================================================
+   Base & Accessibility Styles
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Keep anchored sections clear of the sticky navbar */
+section[id],
+[data-section-anchor] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+/* Accessible focus outlines */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Subtle architectural grid background utility (used sparingly) */
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle editorial radial wash for the hero header */
+.bg-hero-wash {
+  background-image: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    var(--accent-soft),
+    transparent 72%
+  );
+}
+
+/* Restrained data-flow dash animation for architectural vector paths */
+@keyframes signal-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signal-flow {
+  animation: signal-flow 3.6s linear infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-signal-flow {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
