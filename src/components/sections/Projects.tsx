@@ -19,7 +19,7 @@ export function Projects() {
             id="projects-heading"
             eyebrow="Selected Work"
             title={isSingleProject ? "Featured Project" : "Featured Projects"}
-            description="Production backends, real-time APIs, and agentic AI workflows."
+            description="Production AI agents, distributed serverless engines, and scalable backend systems."
           />
         </Reveal>
 

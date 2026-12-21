@@ -41,3 +41,7 @@ next-env.d.ts
 
 # Duplicate root resume copy (public copy lives in public/resume/)
 /Naeem_Resume.pdf
+
+# Temporary local project folders (do not push)
+/AI Custom Support Agent/
+/GEP.TaxEngine/
