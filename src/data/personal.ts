@@ -12,34 +12,33 @@ export const PERSONAL_INFO: PersonalInfo = {
   showPhonePublicly: false,
   resumeUrl: "/resume/Muhammad_Naeem_Resume.pdf",
   summary:
-    "Backend & AI Engineer building scalable Python services, event-driven AWS serverless platforms, and intelligent AI systems—from LangChain and LangGraph agents to traditional machine learning and deep learning workflows.",
+    "Building scalable Python backends, AWS serverless platforms, and AI systems—from LangChain and LangGraph agents to ML/DL pipelines.",
   aboutParagraphs: [
-    "I am a Backend & AI Engineer based in Lahore, Pakistan, with a Bachelor of Science in Data Science. I focus on combining reliable backend systems with practical AI engineering—building services, APIs, and agentic workflows that hold up cleanly in production.",
-    "On the AI side, I work across AI agents, LangChain, LangGraph, traditional Machine Learning, and Deep Learning. On the backend side, I architect Python services, RESTful APIs, WebSockets, event-driven AWS serverless architectures, and modular AWS CDK infrastructure—backed by idempotency, automated validation, and property-based testing with Hypothesis.",
+    "Based in Lahore with a BS in Data Science, I build production backends and practical AI systems—connecting clean APIs and event-driven AWS infrastructure with agentic and ML/DL workflows.",
   ],
   focusAreas: [
     {
-      title: "AI Engineering & Agentic Systems",
+      title: "AI Agents & ML",
       description:
-        "Designing AI agents and multi-step orchestration workflows with LangChain and LangGraph, alongside traditional Machine Learning and Deep Learning solutions.",
+        "LangChain, LangGraph, agentic workflows, Machine Learning, and Deep Learning.",
     },
     {
-      title: "Event-Driven & Serverless Systems",
+      title: "AWS Serverless",
       description:
-        "Architecting asynchronous fan-out platforms on AWS using Lambda, API Gateway, SNS, SQS, and Dead-Letter Queues for resilient execution.",
+        "Event-driven platforms with Lambda, API Gateway, SNS, SQS, and DLQs.",
     },
     {
-      title: "Python Backend Services & APIs",
+      title: "Backend APIs",
       description:
-        "Building structured backend services, RESTful APIs, WebSockets, and multi-tenant workflows with Python, Django, Flask, FastAPI, Celery, and Redis.",
+        "Python services, REST APIs, and WebSockets using Django, Flask, FastAPI, Celery, and Redis.",
     },
     {
-      title: "Reliability & Cloud Automation",
+      title: "Reliability & IaC",
       description:
-        "Automating modular cloud infrastructure via AWS CDK and verifying correctness with Pytest, Hypothesis property-based testing, and idempotency patterns.",
+        "Modular AWS CDK infrastructure, idempotency, Pytest, and Hypothesis testing.",
     },
   ],
   contactIntro:
-    "If you are hiring for a Backend or AI Engineering role—or want to collaborate on AI agents, ML/DL systems, or scalable cloud backends—email is the best way to reach me.",
+    "Open to Backend and AI Engineering roles, collaborations, and interesting technical problems.",
   footerClosing: "Backend systems, AI engineering, and agentic workflows.",
 };

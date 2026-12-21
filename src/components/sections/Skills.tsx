@@ -26,7 +26,7 @@ export function Skills() {
           id="skills-heading"
           eyebrow="Skills"
           title="Technical Skills"
-          description="AI engineering frameworks, machine learning, backend languages, AWS cloud services, databases, and testing tools."
+          description="Core technologies across AI engineering, backend development, cloud infrastructure, and testing."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">

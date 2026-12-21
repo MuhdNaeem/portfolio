@@ -17,7 +17,7 @@ export function Projects() {
           id="projects-heading"
           eyebrow="Projects"
           title={isSingleProject ? "Featured Project" : "Featured Projects"}
-          description="Selected backend engineering work focused on distributed workflows, multi-tenant systems, and clean operational architecture."
+          description="Selected systems built with Python, Django, Flask, Celery, Redis, and WebSockets."
         />
 
         <div

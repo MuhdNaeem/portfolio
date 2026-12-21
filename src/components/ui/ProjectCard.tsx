@@ -11,18 +11,17 @@ type ProjectCardProps = {
 };
 
 /**
- * Data-driven abstract architectural visual used when no real product
+ * Compact, data-driven illustrative flow strip shown when no real product
  * screenshot is supplied. Explicitly labeled as illustrative so it never
  * implies an actual product screenshot.
  */
 function AbstractProjectVisual({ project }: { project: Project }) {
-  const stackPreview = project.technologies.slice(0, 6);
   const nodes =
     project.architectureNodes && project.architectureNodes.length > 0
       ? project.architectureNodes.slice(0, 3)
       : [
-          { label: "Interface", detail: project.category },
-          { label: "Core System", detail: project.title },
+          { label: "Input", detail: project.category },
+          { label: "Core", detail: project.title },
           {
             label: "Stack",
             detail: project.technologies.slice(0, 2).join(" & ") || "Backend",
@@ -32,22 +31,18 @@ function AbstractProjectVisual({ project }: { project: Project }) {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full min-h-[210px] flex-col justify-between overflow-hidden rounded-xl border border-border-subtle bg-canvas p-4 sm:p-5"
+      className="relative overflow-hidden rounded-xl border border-border-subtle bg-canvas p-4"
     >
-      <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-45" />
+      <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-35" />
 
-      <div className="relative flex items-center justify-between gap-2 border-b border-border-subtle pb-3">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
-          <Layers className="h-3.5 w-3.5 text-accent" />
-          Illustrative Overview
-        </span>
-        <span className="font-mono text-[11px] tabular-nums text-ink-muted">
-          {project.year}
+      <div className="relative mb-3 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+          <Layers className="h-3 w-3 text-accent" />
+          Illustrative Flow
         </span>
       </div>
 
-      {/* Abstract system topology with directional flow cues */}
-      <div className="relative my-4 flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-1.5">
+      <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-1.5">
         {nodes.map((node, index) => {
           const isCenter = index === 1;
           const isLast = index === nodes.length - 1;
@@ -58,39 +53,27 @@ function AbstractProjectVisual({ project }: { project: Project }) {
             >
               <div
                 className={cn(
-                  "flex w-full min-w-0 flex-1 flex-col justify-between space-y-1.5 rounded-lg border p-2.5 transition-colors",
+                  "flex w-full min-w-0 flex-1 flex-col rounded-lg border px-3 py-2",
                   isCenter
                     ? "border-accent-border bg-accent-soft"
                     : "border-border-subtle bg-surface"
                 )}
               >
+                <span className="truncate font-mono text-[11px] font-semibold text-ink-primary">
+                  {node.label}
+                </span>
                 <span
                   className={cn(
-                    "block h-1.5 rounded-full",
-                    isCenter
-                      ? "w-9 bg-accent"
-                      : index === 0
-                        ? "w-6 bg-accent/70"
-                        : "w-6 bg-border-strong"
+                    "truncate text-[11px]",
+                    isCenter ? "text-ink-secondary" : "text-ink-muted"
                   )}
-                />
-                <div className="space-y-0.5 pt-0.5">
-                  <span className="block truncate font-mono text-[11px] font-semibold text-ink-primary">
-                    {node.label}
-                  </span>
-                  <span
-                    className={cn(
-                      "block text-[11px] leading-snug",
-                      isCenter ? "text-ink-secondary" : "text-ink-muted"
-                    )}
-                  >
-                    {node.detail}
-                  </span>
-                </div>
+                >
+                  {node.detail}
+                </span>
               </div>
 
               {!isLast ? (
-                <span className="shrink-0 text-ink-muted/70">
+                <span className="shrink-0 text-ink-muted/60">
                   <ArrowDown className="h-3.5 w-3.5 sm:hidden" />
                   <ArrowRight className="hidden h-3.5 w-3.5 sm:block" />
                 </span>
@@ -98,17 +81,6 @@ function AbstractProjectVisual({ project }: { project: Project }) {
             </div>
           );
         })}
-      </div>
-
-      <div className="relative flex flex-wrap items-center gap-1.5 border-t border-border-subtle pt-3">
-        {stackPreview.map((tech) => (
-          <span
-            key={tech}
-            className="rounded border border-border-subtle bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted"
-          >
-            {tech}
-          </span>
-        ))}
       </div>
     </div>
   );
@@ -123,45 +95,42 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
       padding="lg"
       interactive
       className={cn(
-        "flex h-full flex-col justify-between overflow-hidden",
+        "flex h-full flex-col justify-between gap-6 overflow-hidden",
         expanded &&
-          "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch"
+          "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center"
       )}
     >
       <div
         className={cn(
-          "flex flex-col justify-between",
+          "flex flex-1 flex-col justify-between space-y-5",
           expanded && "lg:col-span-7"
         )}
       >
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {project.featured ? <Tag variant="accent">Featured</Tag> : null}
-            <Tag variant="outline">{project.category}</Tag>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {project.featured ? <Tag variant="accent">Featured</Tag> : null}
+              <Tag variant="outline">{project.category}</Tag>
+            </div>
             <span className="font-mono text-xs tabular-nums text-ink-muted">
               {project.year}
             </span>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-2xl font-semibold tracking-tight text-ink-primary sm:text-[1.65rem]">
+            <h3 className="text-xl font-semibold tracking-tight text-ink-primary sm:text-2xl">
               {project.title}
             </h3>
-            {project.problemDomain ? (
-              <p className="font-mono text-xs text-ink-muted">
-                Domain: {project.problemDomain}
-              </p>
-            ) : null}
-            <p className="text-base leading-relaxed text-ink-secondary">
+            <p className="text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]">
               {project.description}
             </p>
           </div>
 
-          <ul className="space-y-2.5 pt-1">
+          <ul className="space-y-2">
             {project.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
               >
                 <span
                   aria-hidden="true"
@@ -173,7 +142,7 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
           </ul>
         </div>
 
-        <div className="mt-6 space-y-5 border-t border-border-subtle pt-5">
+        <div className="space-y-4 border-t border-border-subtle pt-4">
           <div className="flex flex-wrap gap-2" aria-label="Technologies used">
             {project.technologies.map((tech) => (
               <Tag key={tech}>{tech}</Tag>
@@ -209,7 +178,7 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
         </div>
       </div>
 
-      <div className={cn(expanded ? "lg:col-span-5" : "mt-6")}>
+      <div className={cn(expanded && "lg:col-span-5")}>
         {project.image ? (
           <div className="overflow-hidden rounded-xl border border-border-subtle bg-subtle">
             {/* eslint-disable-next-line @next/next/no-img-element */}

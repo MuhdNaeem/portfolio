@@ -15,7 +15,7 @@ export function Experience() {
           id="experience-heading"
           eyebrow="Experience"
           title="Work Experience"
-          description="Backend engineering roles spanning AWS serverless platforms, calculation services, and automated data integrations."
+          description="Building serverless AWS platforms, calculation engines, and automation pipelines."
         />
 
         <ol className="mt-10 ml-1.5 space-y-6 border-l border-border-subtle">

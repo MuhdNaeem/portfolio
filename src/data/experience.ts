@@ -9,9 +9,9 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     location: "Lahore, Pakistan",
     current: true,
     highlights: [
-      "Architected an event-driven serverless platform on AWS using Lambda, API Gateway, SNS, and SQS, implementing asynchronous event fan-out with Dead-Letter Queues (DLQ) for resilient execution.",
-      "Engineered high-throughput calculation services with optimized state retrieval, idempotency, and accumulator mechanisms for reliable processing at scale.",
-      "Automated modular cloud infrastructure via AWS CDK and built a regression test framework with property-based testing (Hypothesis) to verify mathematical invariants and determinism across 16 jurisdictions.",
+      "Architected an event-driven AWS serverless platform (Lambda, API Gateway, SNS, SQS) with async fan-out and Dead-Letter Queues.",
+      "Engineered high-throughput calculation services with optimized state retrieval, idempotency, and accumulator patterns.",
+      "Automated modular cloud infrastructure via AWS CDK and built Hypothesis property-based regression tests across 16 jurisdictions.",
     ],
   },
   {
@@ -22,8 +22,8 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     location: "Lahore, Pakistan",
     current: false,
     highlights: [
-      "Built webhook-driven integrations and custom REST APIs in n8n to automate reliable data synchronization between marketing platforms and databases.",
-      "Engineered fault-tolerant web scraping pipelines with custom rate-limiting and automated validation to ingest high-volume prospect records.",
+      "Built webhook-driven integrations and custom REST APIs in n8n to sync data between marketing platforms and databases.",
+      "Engineered fault-tolerant web scraping pipelines with custom rate-limiting and automated validation for high-volume records.",
     ],
   },
 ];

@@ -14,21 +14,24 @@ export function About() {
       className="py-16 sm:py-24"
     >
       <Container>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-5 lg:col-span-5">
+        <div className="space-y-10">
+          <div className="max-w-3xl space-y-4">
             <SectionHeading
               id="about-heading"
               eyebrow="About"
-              title="Engineering reliable backend & AI systems"
+              title="Backend & AI Engineer"
             />
-            <div className="space-y-4 text-base leading-relaxed text-ink-secondary">
-              {PERSONAL_INFO.aboutParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+            {PERSONAL_INFO.aboutParagraphs.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-base leading-relaxed text-ink-secondary sm:text-lg"
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PERSONAL_INFO.focusAreas.map((area, index) => {
               const Icon = FOCUS_ICONS[index % FOCUS_ICONS.length];
               return (
@@ -36,17 +39,19 @@ export function About() {
                   key={area.title}
                   padding="md"
                   interactive
-                  className="flex flex-col gap-3"
+                  className="flex h-full flex-col gap-3"
                 >
                   <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base font-semibold text-ink-primary">
-                    {area.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-ink-secondary">
-                    {area.description}
-                  </p>
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      {area.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-ink-secondary">
+                      {area.description}
+                    </p>
+                  </div>
                 </Card>
               );
             })}
