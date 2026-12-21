@@ -4,43 +4,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Design System Tokens
-   - Restrained editorial palette for an engineering portfolio
-   - Light and dark themes share semantic tokens calibrated for WCAG AA+ contrast
+   AI-Native Design System Tokens (Techtics-inspired high-contrast aesthetic)
+   - Deep obsidian dark mode default with luminous teal/cyan accents
+   - Crisp high-contrast light mode preserved for theme toggle accessibility
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
   /* Surfaces */
-  --bg-canvas: #fafafa;
+  --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #f4f4f5;
-  --bg-elevated: rgba(250, 250, 250, 0.88);
+  --bg-surface-elevated: #f1f5f9;
+  --bg-subtle: #e2e8f0;
+  --bg-elevated: rgba(248, 250, 252, 0.84);
 
   /* Borders */
-  --border-subtle: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
 
   /* Typography */
-  --text-primary: #09090b;
-  --text-secondary: #3f3f46;
-  --text-muted: #52525b;
+  --text-primary: #090d16;
+  --text-secondary: #334155;
+  --text-muted: #475569;
 
-  /* Accent (Architectural Teal — 5.4:1+ contrast on white) */
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: rgba(15, 118, 110, 0.08);
-  --accent-border: rgba(15, 118, 110, 0.24);
+  /* Primary Accent (Electric Teal) */
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-secondary: #0284c7;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --accent-border: rgba(13, 148, 136, 0.28);
+  --accent-glow: rgba(13, 148, 136, 0.16);
   --accent-foreground: #ffffff;
 
   /* Focus & Shadows */
-  --focus-ring: #0f766e;
-  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 16px rgba(9, 9, 11, 0.03);
-  --shadow-card-hover: 0 4px 10px rgba(9, 9, 11, 0.06), 0 14px 28px rgba(9, 9, 11, 0.05);
-  --shadow-header: 0 1px 0 rgba(9, 9, 11, 0.05), 0 6px 20px rgba(9, 9, 11, 0.04);
+  --focus-ring: #0d9488;
+  --shadow-card: 0 1px 2px rgba(9, 13, 22, 0.04), 0 8px 24px rgba(9, 13, 22, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(13, 148, 136, 0.1), 0 18px 40px rgba(9, 13, 22, 0.08);
+  --shadow-header: 0 1px 0 rgba(9, 13, 22, 0.06), 0 8px 24px rgba(9, 13, 22, 0.06);
 
-  /* Layout & Spacing Metrics */
   --header-height: 4rem;
 }
 
@@ -48,37 +50,41 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --bg-canvas: #0a0c10;
-  --bg-surface: #11151d;
-  --bg-subtle: #171c26;
-  --bg-elevated: rgba(10, 12, 16, 0.86);
+  --bg-canvas: #05070b;
+  --bg-surface: #0b101a;
+  --bg-surface-elevated: #101725;
+  --bg-subtle: #141c2c;
+  --bg-elevated: rgba(5, 7, 11, 0.78);
 
   /* Borders */
-  --border-subtle: #222836;
-  --border-strong: #323b4e;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.24);
 
   /* Typography */
-  --text-primary: #f4f4f5;
-  --text-secondary: #c5cbd6;
-  --text-muted: #8b94a7;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
-  /* Accent (Muted Cyan-Teal — 10.5:1 contrast on dark surface) */
+  /* Primary Accent (Luminous Cyan-Teal) */
   --accent: #2dd4bf;
   --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.11);
-  --accent-border: rgba(45, 212, 191, 0.28);
-  --accent-foreground: #042f2e;
+  --accent-secondary: #38bdf8;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-border: rgba(45, 212, 191, 0.32);
+  --accent-glow: rgba(45, 212, 191, 0.18);
+  --accent-foreground: #032221;
 
   /* Focus & Shadows */
   --focus-ring: #2dd4bf;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
-  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.4), 0 16px 36px rgba(0, 0, 0, 0.28);
-  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 0 0 1px rgba(45, 212, 191, 0.35), 0 18px 46px rgba(0, 0, 0, 0.6), 0 0 32px rgba(45, 212, 191, 0.08);
+  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
   --color-subtle: var(--bg-subtle);
   --color-elevated: var(--bg-elevated);
 
@@ -91,6 +97,7 @@
 
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-secondary: var(--accent-secondary);
   --color-accent-soft: var(--accent-soft);
   --color-accent-border: var(--accent-border);
   --color-accent-foreground: var(--accent-foreground);
@@ -103,7 +110,7 @@
 }
 
 /* ==========================================================================
-   Base & Accessibility Styles
+   Base & Accessibility
    ========================================================================== */
 
 html {
@@ -130,42 +137,97 @@ h3 {
   text-wrap: balance;
 }
 
-/* Keep anchored sections clear of the sticky navbar */
 section[id],
 [data-section-anchor] {
   scroll-margin-top: calc(var(--header-height) + 1.5rem);
 }
 
-/* Accessible focus outlines */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-/* Selection styling */
 ::selection {
   background-color: var(--accent-soft);
   color: var(--text-primary);
 }
 
-/* Subtle architectural grid background utility (used sparingly) */
+/* ==========================================================================
+   Visual Atmosphere Utilities
+   ========================================================================== */
+
 .bg-engineering-grid {
   background-image:
     linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 56px 56px;
 }
 
-/* Subtle editorial radial wash for the hero header */
-.bg-hero-wash {
-  background-image: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    var(--accent-soft),
-    transparent 72%
-  );
+.bg-hero-aura {
+  background-image:
+    radial-gradient(ellipse 65% 48% at 50% -10%, var(--accent-glow), transparent 72%),
+    radial-gradient(ellipse 40% 35% at 85% 25%, rgba(56, 189, 248, 0.08), transparent 70%);
 }
 
-/* Restrained data-flow dash animation for architectural vector paths */
+.text-gradient-accent {
+  background-image: linear-gradient(120deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle glass card sheen */
+.card-glass {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-glass:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Animations (all disabled cleanly on prefers-reduced-motion)
+   ========================================================================== */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
 @keyframes signal-flow {
   from {
     stroke-dashoffset: 24;
@@ -176,17 +238,51 @@ section[id],
 }
 
 .animate-signal-flow {
-  animation: signal-flow 3.6s linear infinite;
+  animation: signal-flow 3.2s linear infinite;
 }
 
-/* Respect reduced motion preferences */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveal state */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-signal-flow {
-    animation: none;
+  .animate-pulse-glow,
+  .animate-marquee,
+  .animate-signal-flow,
+  .animate-float-slow {
+    animation: none !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   *,

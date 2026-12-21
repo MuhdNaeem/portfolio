@@ -3,16 +3,17 @@ const THEME_INIT_SCRIPT = `
   try {
     var storageKey = "portfolio-theme";
     var stored = window.localStorage.getItem(storageKey);
-    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var isDark = stored === "dark" || (stored !== "light" && prefersDark);
+    var isDark = stored === "light" ? false : true;
     document.documentElement.classList.toggle("dark", isDark);
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.add("dark");
+  }
 })();
 `;
 
 /**
- * Inline head script that resolves the initial theme before first paint,
- * respecting localStorage first and falling back to OS prefers-color-scheme.
+ * Inline head script that defaults to the high-contrast AI dark theme on first
+ * visit while respecting any explicit light/dark preference saved by the visitor.
  */
 export function ThemeScript() {
   return (

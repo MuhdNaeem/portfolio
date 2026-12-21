@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PROJECTS } from "@/data/projects";
 
@@ -13,26 +14,28 @@ export function Projects() {
       className="py-16 sm:py-24"
     >
       <Container>
-        <SectionHeading
-          id="projects-heading"
-          eyebrow="Projects"
-          title={isSingleProject ? "Featured Project" : "Featured Projects"}
-          description="Selected systems built with Python, Django, Flask, Celery, Redis, and WebSockets."
-        />
+        <Reveal>
+          <SectionHeading
+            id="projects-heading"
+            eyebrow="Selected Work"
+            title={isSingleProject ? "Featured Project" : "Featured Projects"}
+            description="Production backends, real-time APIs, and agentic AI workflows."
+          />
+        </Reveal>
 
         <div
           className={
             isSingleProject
               ? "mt-10"
-              : "mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"
+              : PROJECTS.length === 3
+                ? "mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+                : "mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"
           }
         >
-          {PROJECTS.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              expanded={isSingleProject}
-            />
+          {PROJECTS.map((project, index) => (
+            <Reveal key={project.id} delayMs={index * 90} className="h-full">
+              <ProjectCard project={project} expanded={isSingleProject} />
+            </Reveal>
           ))}
         </div>
       </Container>

@@ -15,6 +15,19 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     ],
   },
   {
+    id: "freelance",
+    company: "Independent / Freelance",
+    role: "Freelance Backend & AI Engineer",
+    dates: "2024 — Present",
+    location: "Remote · Global Clients",
+    current: true,
+    highlights: [
+      "Delivering custom AI agents, LangChain & LangGraph orchestration workflows, and automation systems for startups and agencies.",
+      "Building scalable Python REST APIs, webhook integrations, and data extraction pipelines tailored to client operations.",
+      "Translating client requirements into deployed MVPs with clean documentation, automated testing, and reliable cloud handoff.",
+    ],
+  },
+  {
     id: "techtics-ai",
     company: "Techtics.ai",
     role: "Backend & Automation Engineer",

@@ -1,9 +1,10 @@
 import type { Project } from "@/types/portfolio";
 
 /**
- * Published portfolio projects from Naeem_Resume.pdf.
- * Adding another Project object to this array automatically renders it in the
- * Projects section without modifying UI components.
+ * Published portfolio projects.
+ * FleetLogix and Smart V-Mail are verified resume projects.
+ * The AI Agent case study is a sample placeholder entry—replace with your real
+ * AI/LangGraph project details whenever ready.
  */
 export const PROJECTS: readonly Project[] = [
   {
@@ -49,6 +50,25 @@ export const PROJECTS: readonly Project[] = [
       { label: "Client", detail: "Voice & WS" },
       { label: "API", detail: "Flask & OAuth" },
       { label: "Gmail", detail: "Search & Send" },
+    ],
+  },
+  {
+    id: "ai-ops-agent-sample",
+    title: "Autonomous Ops Agent (Sample)",
+    category: "AI Agent · Placeholder",
+    year: 2026,
+    featured: false,
+    description:
+      "Placeholder showcase for an upcoming LangGraph multi-agent case study—replace with your real AI project details.",
+    highlights: [
+      "Multi-step tool-calling agent architecture built with LangChain, LangGraph, and FastAPI.",
+      "Structured evaluation pipeline and observability hooks ready for production workloads.",
+    ],
+    technologies: ["Python", "LangGraph", "LangChain", "FastAPI", "Docker"],
+    architectureNodes: [
+      { label: "Prompt", detail: "User Task" },
+      { label: "Agent", detail: "LangGraph Loop" },
+      { label: "Tools", detail: "APIs & Memory" },
     ],
   },
 ];

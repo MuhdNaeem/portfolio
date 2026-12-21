@@ -1,6 +1,5 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Layers } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Layers } from "lucide-react";
 import { ActionLink } from "@/components/ui/ButtonLink";
-import { Card } from "@/components/ui/Card";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/portfolio";
@@ -10,11 +9,6 @@ type ProjectCardProps = {
   expanded?: boolean;
 };
 
-/**
- * Compact, data-driven illustrative flow strip shown when no real product
- * screenshot is supplied. Explicitly labeled as illustrative so it never
- * implies an actual product screenshot.
- */
 function AbstractProjectVisual({ project }: { project: Project }) {
   const nodes =
     project.architectureNodes && project.architectureNodes.length > 0
@@ -31,52 +25,41 @@ function AbstractProjectVisual({ project }: { project: Project }) {
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden rounded-xl border border-border-subtle bg-canvas p-4"
+      className="relative overflow-hidden rounded-xl border border-border-subtle bg-canvas/80 p-3.5"
     >
-      <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-35" />
-
-      <div className="relative mb-3 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
-          <Layers className="h-3 w-3 text-accent" />
-          Illustrative Flow
-        </span>
+      <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+        <Layers className="h-3 w-3 text-accent" />
+        System Flow
       </div>
 
-      <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         {nodes.map((node, index) => {
           const isCenter = index === 1;
           const isLast = index === nodes.length - 1;
           return (
-            <div
-              key={node.label}
-              className="flex min-w-0 flex-1 flex-col items-center gap-1.5 sm:flex-row"
-            >
+            <div key={node.label} className="inline-flex items-center gap-1.5">
               <div
                 className={cn(
-                  "flex w-full min-w-0 flex-1 flex-col rounded-lg border px-3 py-2",
+                  "rounded-md border px-2.5 py-1.5",
                   isCenter
                     ? "border-accent-border bg-accent-soft"
                     : "border-border-subtle bg-surface"
                 )}
               >
-                <span className="truncate font-mono text-[11px] font-semibold text-ink-primary">
+                <span className="block font-mono text-[11px] font-semibold leading-tight text-ink-primary">
                   {node.label}
                 </span>
                 <span
                   className={cn(
-                    "truncate text-[11px]",
-                    isCenter ? "text-ink-secondary" : "text-ink-muted"
+                    "block text-[10px] leading-tight",
+                    isCenter ? "text-accent" : "text-ink-muted"
                   )}
                 >
                   {node.detail}
                 </span>
               </div>
-
               {!isLast ? (
-                <span className="shrink-0 text-ink-muted/60">
-                  <ArrowDown className="h-3.5 w-3.5 sm:hidden" />
-                  <ArrowRight className="hidden h-3.5 w-3.5 sm:block" />
-                </span>
+                <ArrowRight className="h-3 w-3 shrink-0 text-ink-muted/60" />
               ) : null}
             </div>
           );
@@ -90,14 +73,10 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
   const hasLinks = Boolean(project.liveUrl || project.repositoryUrl);
 
   return (
-    <Card
-      as="article"
-      padding="lg"
-      interactive
+    <article
       className={cn(
-        "flex h-full flex-col justify-between gap-6 overflow-hidden",
-        expanded &&
-          "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center"
+        "card-glass flex h-full flex-col justify-between gap-5 overflow-hidden rounded-2xl p-6",
+        expanded && "grid grid-cols-1 gap-8 p-7 lg:grid-cols-12 lg:items-center"
       )}
     >
       <div
@@ -108,7 +87,7 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {project.featured ? <Tag variant="accent">Featured</Tag> : null}
               <Tag variant="outline">{project.category}</Tag>
             </div>
@@ -118,10 +97,10 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xl font-semibold tracking-tight text-ink-primary sm:text-2xl">
+            <h3 className="text-xl font-semibold tracking-tight text-ink-primary">
               {project.title}
             </h3>
-            <p className="text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]">
+            <p className="text-sm leading-relaxed text-ink-secondary">
               {project.description}
             </p>
           </div>
@@ -143,7 +122,7 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
         </div>
 
         <div className="space-y-4 border-t border-border-subtle pt-4">
-          <div className="flex flex-wrap gap-2" aria-label="Technologies used">
+          <div className="flex flex-wrap gap-1.5" aria-label="Technologies used">
             {project.technologies.map((tech) => (
               <Tag key={tech}>{tech}</Tag>
             ))}
@@ -192,6 +171,6 @@ export function ProjectCard({ project, expanded = false }: ProjectCardProps) {
           <AbstractProjectVisual project={project} />
         )}
       </div>
-    </Card>
+    </article>
   );
 }
