@@ -158,6 +158,7 @@ export const PROJECTS: readonly Project[] = [
     year: 2026,
     featured: false,
     repositoryUrl: "https://github.com/MuhdNaeem/Fuel-Route-API",
+    liveUrl: "https://fuel-route-api-lime.vercel.app",
     description:
       "Django REST API for optimal US fuel-stop route planning using OpenRouteService routing, spatial station indexing, cost optimization, and response caching.",
     highlights: [
