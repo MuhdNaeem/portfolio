@@ -19,6 +19,7 @@ export const PROJECTS: readonly Project[] = [
     year: 2026,
     featured: true,
     repositoryUrl: "https://github.com/MuhdNaeem/AI-Custom-Support-Agent",
+    liveUrl: "https://ai-support-agent-ui.vercel.app",
     description:
       "Production-style stateful AI support platform with LangGraph orchestration, Gemini function calling, hybrid ChromaDB RAG, Human-in-the-Loop approval gates, and a React 19 dashboard.",
     highlights: [
