@@ -1,80 +1,17 @@
 import type { Project } from "@/types/portfolio";
 
 /**
- * Published portfolio projects ordered by priority:
- * 1. DocuMind RAG (public GitHub repo + live Vercel demo)
- * 2. OpsFlow Agent (public GitHub repo + live Vercel demo)
- * 3. ChurnLens ML (public GitHub repo + live Vercel demo)
- * 4. AI Customer Support Agent (public GitHub repo)
- * 5. Fuel Route API (public GitHub repo)
- * 6. Multi-Jurisdiction Serverless Tax Engine (enterprise/private repo — no public URL)
- * 7. FleetLogix (resume project)
+ * Published portfolio projects ordered from most advanced to foundational:
+ * 1. AI Customer Support Agent (public GitHub repo — flagship)
+ * 2. Multi-Jurisdiction Serverless Tax Engine (enterprise/private repo — no public URL)
+ * 3. FleetLogix (resume project)
+ * 4. DocuMind RAG (public GitHub repo + live Vercel demo)
+ * 5. OpsFlow Agent (public GitHub repo + live Vercel demo)
+ * 6. ChurnLens ML (public GitHub repo + live Vercel demo)
+ * 7. Fuel Route API (public GitHub repo)
  * 8. Smart V-Mail (resume project)
  */
 export const PROJECTS: readonly Project[] = [
-  {
-    id: "documind-rag",
-    title: "DocuMind RAG",
-    category: "Hybrid RAG & Search Engineering",
-    year: 2026,
-    featured: true,
-    repositoryUrl: "https://github.com/MuhdNaeem/documind-rag",
-    liveUrl: "https://documind-rag-navy.vercel.app",
-    description:
-      "Hybrid RAG knowledge engine combining SQLite FTS5 (BM25) and TF-IDF cosine similarity via Reciprocal Rank Fusion, with inline citations and an automated Hit@K/MRR evaluation harness.",
-    highlights: [
-      "Fuses lexical BM25 and vector retrieval with RRF, returning inline citations with document title, heading, rank breakdown, and exact quote spans.",
-      "Includes automated eval runner (Hit@1=1.00, Hit@3=1.00, MRR=1.000 on sample corpus), offline-safe synthesis, Docker, and GitHub Actions CI.",
-    ],
-    technologies: ["Python", "FastAPI", "SQLite FTS5", "scikit-learn", "Docker", "Pytest"],
-    architectureNodes: [
-      { label: "Chunker", detail: "Heading-Aware" },
-      { label: "Hybrid RRF", detail: "BM25 + TF-IDF" },
-      { label: "Synthesizer", detail: "Inline Citations" },
-    ],
-  },
-  {
-    id: "opsflow-agent",
-    title: "OpsFlow Agent",
-    category: "Bounded AI Workflows & HITL",
-    year: 2026,
-    featured: true,
-    repositoryUrl: "https://github.com/MuhdNaeem/opsflow-agent",
-    liveUrl: "https://opsflow-agent.vercel.app",
-    description:
-      "Controlled multi-step incident triage workflow backend enforcing strict Pydantic v2 tool schemas, step/cost budgets, idempotency keys, and Human-in-the-Loop approval gates.",
-    highlights: [
-      "SEV-1 and SEV-2 actions pause in awaiting_approval until reviewed via API, while low-risk SEV-3 actions auto-complete with full audit traces.",
-      "Backed by SQLite trace persistence, idempotent webhook replay protection, deterministic offline planner, Docker, and GitHub Actions CI.",
-    ],
-    technologies: ["Python", "FastAPI", "Pydantic v2", "SQLite", "Docker", "Pytest"],
-    architectureNodes: [
-      { label: "Triage", detail: "Classify & Enrich" },
-      { label: "Safety", detail: "Budgets & HITL" },
-      { label: "Audit", detail: "SQLite Traces" },
-    ],
-  },
-  {
-    id: "churnlens-ml",
-    title: "ChurnLens ML",
-    category: "Applied ML & Explainable Analytics",
-    year: 2026,
-    featured: true,
-    repositoryUrl: "https://github.com/MuhdNaeem/churnlens-ml",
-    liveUrl: "https://churnlens-ml.vercel.app",
-    description:
-      "Explainable churn prediction API on reproducible synthetic SaaS data comparing Dummy, Logistic Regression, and HistGradientBoosting models with calibration metrics and risk drivers.",
-    highlights: [
-      "Selected Logistic Regression via 5-fold stratified CV (ROC-AUC 0.8058, PR-AUC 0.7246, F1 0.6235, Brier 0.1722) over Dummy baseline (0.5000).",
-      "Serves single and batch scoring endpoints, model metrics, and plain-English per-prediction drivers with Docker and GitHub Actions CI.",
-    ],
-    technologies: ["Python", "scikit-learn", "pandas", "FastAPI", "Docker", "Pytest"],
-    architectureNodes: [
-      { label: "Pipeline", detail: "Stratified CV" },
-      { label: "Model", detail: "LR vs HGB" },
-      { label: "Serving", detail: "Risk Drivers" },
-    ],
-  },
   {
     id: "ai-customer-support-agent",
     title: "AI Customer Support Agent",
@@ -86,7 +23,7 @@ export const PROJECTS: readonly Project[] = [
       "Production-style stateful AI support platform with LangGraph orchestration, Gemini function calling, hybrid ChromaDB RAG, Human-in-the-Loop approval gates, and a React 19 dashboard.",
     highlights: [
       "Built a 6-node LangGraph StateGraph with SQLite checkpointing, retries, MCP v2 server, and runtime HITL interrupt() approval before sensitive actions.",
-      "Implemented hybrid RAG (ChromaDB + all-MiniLM-L6-v2) achieving 100% Hit@3 and 1.000 MRR, plus prompt-injection/PII guardrails and 38 Pytest tests.",
+      "Implemented hybrid RAG (ChromaDB + all-MiniLM-L6-v2) with prompt-injection/PII guardrails, observability middleware, Docker Compose, and green GitHub Actions CI.",
     ],
     technologies: [
       "Python",
@@ -102,26 +39,6 @@ export const PROJECTS: readonly Project[] = [
       { label: "FastAPI", detail: "Chat & Guardrails" },
       { label: "LangGraph", detail: "HITL & Tools" },
       { label: "RAG + DB", detail: "Chroma & SQLite" },
-    ],
-  },
-  {
-    id: "fuel-route-api",
-    title: "Fuel Route API",
-    category: "Django REST & Route Optimization",
-    year: 2026,
-    featured: false,
-    repositoryUrl: "https://github.com/MuhdNaeem/Fuel-Route-API",
-    description:
-      "Django REST API for optimal US fuel-stop route planning using OpenRouteService routing, spatial station indexing, cost optimization, and response caching.",
-    highlights: [
-      "Clean service-layer architecture with spatial indexing, OpenAPI schema generation (drf-spectacular), and Postman collection.",
-      "Backed by 32 automated Django unit and API tests, Docker setup, and green GitHub Actions CI.",
-    ],
-    technologies: ["Python", "Django", "DRF", "NumPy", "SciPy", "Docker"],
-    architectureNodes: [
-      { label: "ORS Client", detail: "Routing & Cache" },
-      { label: "Optimizer", detail: "Spatial Index" },
-      { label: "DRF API", detail: "OpenAPI Docs" },
     ],
   },
   {
@@ -168,6 +85,89 @@ export const PROJECTS: readonly Project[] = [
       { label: "Ingestion", detail: "Telematics & Jobs" },
       { label: "Core", detail: "Dispatch & Auth" },
       { label: "Queue", detail: "Celery & Redis" },
+    ],
+  },
+  {
+    id: "documind-rag",
+    title: "DocuMind RAG",
+    category: "Hybrid RAG & Search Engineering",
+    year: 2026,
+    featured: true,
+    repositoryUrl: "https://github.com/MuhdNaeem/documind-rag",
+    liveUrl: "https://documind-rag-navy.vercel.app",
+    description:
+      "Hybrid RAG knowledge engine combining SQLite FTS5 (BM25) and TF-IDF cosine similarity via Reciprocal Rank Fusion, with inline citations and an automated Hit@K/MRR evaluation harness.",
+    highlights: [
+      "Fuses lexical BM25 and vector retrieval with RRF, returning inline citations with document title, heading, rank breakdown, and exact quote spans.",
+      "Includes automated eval runner (Hit@1=1.00, Hit@3=1.00, MRR=1.000 on sample corpus), offline-safe synthesis, Docker, and green GitHub Actions CI.",
+    ],
+    technologies: ["Python", "FastAPI", "SQLite FTS5", "scikit-learn", "Docker", "Pytest"],
+    architectureNodes: [
+      { label: "Chunker", detail: "Heading-Aware" },
+      { label: "Hybrid RRF", detail: "BM25 + TF-IDF" },
+      { label: "Synthesizer", detail: "Inline Citations" },
+    ],
+  },
+  {
+    id: "opsflow-agent",
+    title: "OpsFlow Agent",
+    category: "Bounded AI Workflows & HITL",
+    year: 2026,
+    featured: true,
+    repositoryUrl: "https://github.com/MuhdNaeem/opsflow-agent",
+    liveUrl: "https://opsflow-agent.vercel.app",
+    description:
+      "Controlled multi-step incident triage workflow backend enforcing strict Pydantic v2 tool schemas, step/cost budgets, idempotency keys, and Human-in-the-Loop approval gates.",
+    highlights: [
+      "SEV-1 and SEV-2 actions pause in awaiting_approval until reviewed via API, while low-risk SEV-3 actions auto-complete with full audit traces.",
+      "Backed by SQLite trace persistence, idempotent webhook replay protection, deterministic offline planner, Docker, and green GitHub Actions CI.",
+    ],
+    technologies: ["Python", "FastAPI", "Pydantic v2", "SQLite", "Docker", "Pytest"],
+    architectureNodes: [
+      { label: "Triage", detail: "Classify & Enrich" },
+      { label: "Safety", detail: "Budgets & HITL" },
+      { label: "Audit", detail: "SQLite Traces" },
+    ],
+  },
+  {
+    id: "churnlens-ml",
+    title: "ChurnLens ML",
+    category: "Applied ML & Explainable Analytics",
+    year: 2026,
+    featured: false,
+    repositoryUrl: "https://github.com/MuhdNaeem/churnlens-ml",
+    liveUrl: "https://churnlens-ml.vercel.app",
+    description:
+      "Explainable churn prediction API on reproducible synthetic SaaS data comparing Dummy, Logistic Regression, and HistGradientBoosting models with calibration metrics and risk drivers.",
+    highlights: [
+      "Selected Logistic Regression via 5-fold stratified CV (ROC-AUC 0.8058, PR-AUC 0.7246, F1 0.6235, Brier 0.1722) over Dummy baseline (0.5000).",
+      "Serves single and batch scoring endpoints, model metrics, and plain-English per-prediction drivers with Docker and green GitHub Actions CI.",
+    ],
+    technologies: ["Python", "scikit-learn", "pandas", "FastAPI", "Docker", "Pytest"],
+    architectureNodes: [
+      { label: "Pipeline", detail: "Stratified CV" },
+      { label: "Model", detail: "LR vs HGB" },
+      { label: "Serving", detail: "Risk Drivers" },
+    ],
+  },
+  {
+    id: "fuel-route-api",
+    title: "Fuel Route API",
+    category: "Django REST & Route Optimization",
+    year: 2026,
+    featured: false,
+    repositoryUrl: "https://github.com/MuhdNaeem/Fuel-Route-API",
+    description:
+      "Django REST API for optimal US fuel-stop route planning using OpenRouteService routing, spatial station indexing, cost optimization, and response caching.",
+    highlights: [
+      "Clean service-layer architecture with spatial indexing, OpenAPI schema generation (drf-spectacular), and Postman collection.",
+      "Backed by 32 automated Django unit and API tests, Docker setup, and green GitHub Actions CI.",
+    ],
+    technologies: ["Python", "Django", "DRF", "NumPy", "SciPy", "Docker"],
+    architectureNodes: [
+      { label: "ORS Client", detail: "Routing & Cache" },
+      { label: "Optimizer", detail: "Spatial Index" },
+      { label: "DRF API", detail: "OpenAPI Docs" },
     ],
   },
   {
