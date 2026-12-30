@@ -27,14 +27,16 @@ export function Projects() {
           className={
             isSingleProject
               ? "mt-10"
-              : PROJECTS.length === 3
-                ? "mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-                : "mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"
+              : "mt-10 grid grid-cols-1 gap-5 md:grid-cols-2"
           }
         >
           {PROJECTS.map((project, index) => (
-            <Reveal key={project.id} delayMs={index * 90} className="h-full">
-              <ProjectCard project={project} expanded={isSingleProject} />
+            <Reveal key={project.id} delayMs={Math.min(index * 50, 250)} className="h-full">
+              <ProjectCard
+                project={project}
+                index={index}
+                expanded={isSingleProject}
+              />
             </Reveal>
           ))}
         </div>
